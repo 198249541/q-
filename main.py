@@ -76,11 +76,10 @@ INPUT_TIMEOUT = config["input_timeout"]
 
 print_and_flush(" 程序初始化中...")  # 添加初始化提示
 
-# 其余代码保持不变...
 try:
     print_and_flush(" 正在加载模块...")
     from login import login
-    from landResources import get_re_list, get_occupy_resource_list, get_all_land_resources
+    from landResources import get_re_list, get_occupy_resource_list, get_all_land_resources, auto_occupy_resources_gradually
     from generalCard import get_pub_general_list, recruit_general, format_general_info
     from summonCard import get_general_list, train_general
     from market import get_market_info
@@ -210,18 +209,6 @@ def perform_training_cycle(session: requests.Session, token: str, pub_list):
                 slot_idx = 0 if 0 not in [g.get("trainIndex") for g in generals if g.get("trainStatus") == 1] else 1
                 print_and_flush(f" 放入训练槽{slot_idx+1}")
                 train_general(session, token, mugId, type=1, index=slot_idx)
-# ... existing code ...
-    
-    # 步骤4: 执行提魂操作
-    print_and_flush(f"\n 开始执行提魂...")
-    if extract_soul(session, token, mugId):
-        print_and_flush("✅ 提魂成功")
-    else:
-        print_and_flush("❌ 提魂失败")
-    
-    return mugId
-
-
 def check_response_success(response):
     """
     检查API响应是否成功
